@@ -5,6 +5,8 @@ import Catalog from './pages/Catalog';
 import Footer from './components/Footer'; 
 import ScrollToTop from './components/ScrollToTop';
 import About from './pages/About';
+import Privacy from './pages/Privacy';
+import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
@@ -19,6 +21,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/catalogo" element={<Catalog />} />
           <Route path="/aboutme" element={<About />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
 

@@ -1,3 +1,22 @@
+# ACTJTUDE
+
+Sito vetrina dell'atelier ACTJTUDE (React + Vite), pubblicato su Cloudflare Pages.
+
+## Variabili d'ambiente (Cloudflare Pages > Settings > Variables and Secrets)
+
+| Variabile | Tipo | A cosa serve |
+| --- | --- | --- |
+| `TELEGRAM_BOT_TOKEN` | Secret | Token del bot che riceve le richieste |
+| `TELEGRAM_CHAT_ID` | Secret | Chat in cui arrivano le richieste |
+| `TURNSTILE_SECRET_KEY` | Secret | Chiave segreta di Cloudflare Turnstile (verifica anti-bot) |
+| `VITE_TURNSTILE_SITE_KEY` | Variabile di build | Chiave pubblica di Turnstile, usata dal widget nei form |
+
+Se le due chiavi Turnstile non sono impostate, i form funzionano ma senza verifica anti-bot.
+
+Per lo sviluppo locale le variabili vanno in `.dev.vars` (mai committato).
+
+---
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
