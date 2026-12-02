@@ -51,8 +51,8 @@ export default function Privacy() {
           <p>Raccogliamo solo i dati che ci invii tramite i moduli del sito:</p>
           <ul className="list-disc pl-5 space-y-1">
             <li>
-              <strong className="font-medium">Richiesta di un prodotto:</strong> nome e cognome, email, telefono
-              (facoltativo), note e il prodotto scelto.
+              <strong className="font-medium">Richiesta informazioni su un prodotto:</strong> nome e cognome, email,
+              telefono (facoltativo), note e il prodotto selezionato.
             </li>
             <li>
               <strong className="font-medium">Richiesta personalizzata:</strong> nome e cognome, email, telefono
@@ -63,18 +63,14 @@ export default function Privacy() {
               trattati dal fornitore di hosting per far funzionare il sito e proteggerlo da spam e attacchi.
             </li>
           </ul>
-          <p>Non chiediamo dati di pagamento sul sito e non raccogliamo categorie particolari di dati.</p>
+          <p>Non raccogliamo dati di pagamento né categorie particolari di dati.</p>
         </Section>
 
         <Section title="3. Perché li usiamo e su quale base">
           <ul className="list-disc pl-5 space-y-1">
             <li>
-              Rispondere alla tua richiesta, preparare un preventivo e gestire l'ordine. Base giuridica: esecuzione
-              di misure precontrattuali e del contratto richiesti da te (art. 6.1.b GDPR).
-            </li>
-            <li>
-              Adempiere agli obblighi fiscali e contabili in caso di vendita. Base giuridica: obbligo di legge (art.
-              6.1.c GDPR).
+              Rispondere alle tue richieste di informazioni sui prodotti e sulle creazioni esposte nel sito. Base
+              giuridica: esecuzione di misure precontrattuali adottate su richiesta dell'interessato (art. 6.1.b GDPR).
             </li>
             <li>
               Proteggere il sito da spam e abusi. Base giuridica: legittimo interesse del titolare (art. 6.1.f GDPR).
@@ -87,21 +83,20 @@ export default function Privacy() {
         </Section>
 
         <Section title="4. A chi vengono comunicati">
-          <p>I dati sono trattati dal titolare e da questi fornitori, che agiscono come responsabili del trattamento:</p>
+          <p>
+            I dati sono trattati dal titolare e da questi fornitori tecnici per il funzionamento del sito e la ricezione
+            dei messaggi:
+          </p>
           <ul className="list-disc pl-5 space-y-1">
             <li>
-              <strong className="font-medium">Cloudflare, Inc.</strong> (USA): hosting del sito, invio dei moduli e
-              verifica anti-spam Turnstile.
+              <strong className="font-medium">Cloudflare, Inc.</strong> (USA): hosting del sito, esecuzione dei moduli
+              e verifica anti-spam Turnstile.
             </li>
             <li>
               <strong className="font-medium">Telegram</strong>: servizio di messaggistica con cui il titolare riceve
               la notifica delle richieste inviate dal sito.
             </li>
           </ul>
-          <p>
-            Se acquisti un prodotto, i dati necessari alla spedizione sono comunicati al corriere, e quelli fiscali al
-            consulente contabile.
-          </p>
         </Section>
 
         <Section title="5. Trasferimenti fuori dall'Unione Europea">
@@ -114,8 +109,7 @@ export default function Privacy() {
 
         <Section title="6. Per quanto tempo li conserviamo">
           <ul className="list-disc pl-5 space-y-1">
-            <li>Richieste che non diventano un ordine: al massimo 12 mesi dall'ultimo contatto.</li>
-            <li>Dati legati a un acquisto: 10 anni, come previsto dalla normativa fiscale.</li>
+            <li>Richieste di informazioni: al massimo 12 mesi dall'ultimo contatto.</li>
             <li>Dati tecnici di sicurezza: per il tempo previsto dai fornitori, di norma pochi giorni.</li>
           </ul>
         </Section>
@@ -133,7 +127,13 @@ export default function Privacy() {
         </Section>
 
         <Section title="8. I tuoi diritti">
-          <p>In ogni momento puoi chiedere al titolare, scrivendo a {TITOLARE.email}:</p>
+          <p>
+            In ogni momento puoi chiedere al titolare, scrivendo a{' '}
+            <a href={`mailto:${TITOLARE.email}`} className="underline hover:text-carbone">
+              {TITOLARE.email}
+            </a>
+            :
+          </p>
           <ul className="list-disc pl-5 space-y-1">
             <li>l'accesso ai tuoi dati e una copia degli stessi;</li>
             <li>la rettifica dei dati inesatti o la loro cancellazione;</li>
