@@ -10,10 +10,11 @@ export default function Home() {
       {/* 1. HERO CON SFONDO A FOTO INTERA */}
       <section className="relative min-h-[calc(100svh-4rem)] flex items-center justify-center overflow-hidden">
         <img
-          src="/images/sfondo.jpeg"
+          src="/images/sfondo.webp"
           alt="Borse artigianali Fili e Capricci"
           className="absolute inset-0 w-full h-full object-cover object-[center_35%]"
           loading="eager"
+          fetchPriority="high"
         />
         
         <div className="absolute inset-0 bg-neutral-950/40 backdrop-blur-[2px]"></div>
@@ -106,6 +107,8 @@ export default function Home() {
                     <img
                       src={item.images[0] || item.images}
                       alt={item.name}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                     />
                   </Link>

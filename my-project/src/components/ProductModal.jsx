@@ -1,19 +1,29 @@
 import { useState } from 'react';
+import useModal from '../hooks/useModal';
+import Turnstile from './Turnstile';
+import { turnstileEnabled } from '../lib/turnstile';
+import { PrivacyNotice, Honeypot } from './FormExtras';
+import { sendRequest } from '../lib/sendRequest';
 
 export default function ProductModal({ product, onClose }) {
-  if (!product) return null;
-
-  const images = product.images || (product.image ? [product.image] : []);
-
+  // Gli hook devono essere chiamati sempre, prima di qualsiasi return
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showForm, setShowForm] = useState(false);
   const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
+  const [errorMessage, setErrorMessage] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     message: '',
+    website: '',
   });
+  const dialogRef = useModal(onClose);
+
+  if (!product) return null;
+
+  const images = product.images || (product.image ? [product.image] : []);
 
   const nextSlide = () => {
     setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
@@ -33,35 +43,41 @@ export default function ProductModal({ product, onClose }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('submitting');
+    setErrorMessage('');
 
-    try {
-      const response = await fetch('/api/send-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          prodotto: product.name,
-          prezzo: product.price,
-          ...formData,
-        }),
-      });
+    // Si invia solo l'id: nome e prezzo vengono letti dal catalogo lato server
+    const result = await sendRequest({
+      type: 'order',
+      productId: product.id,
+      ...formData,
+      turnstileToken,
+    });
 
-      const responseText = await response.text();
-      const data = responseText ? JSON.parse(responseText) : {};
-
-      if (response.ok && data.success) {
-        setStatus('success');
-      } else {
-        setStatus('error');
-      }
-    } catch {
+    if (result.ok) {
+      setStatus('success');
+    } else {
+      setErrorMessage(result.error);
       setStatus('error');
     }
   };
 
+  const titleId = `product-modal-title-${product.id}`;
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm animate-fade-in"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       {/* Contenitore Modale con max-h-[90vh] per evitare uscite dallo schermo su mobile */}
-      <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full relative overflow-hidden flex flex-col md:flex-row max-h-[90vh] md:max-h-[600px]">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        className="focus:outline-none bg-white rounded-2xl shadow-2xl max-w-3xl w-full relative overflow-hidden flex flex-col md:flex-row max-h-[90vh] md:max-h-[600px]">
         
         {/* Pulsante Chiudi - z-30 per restare sempre in primo piano */}
         <button
@@ -132,7 +148,7 @@ export default function ProductModal({ product, onClose }) {
               <div className="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
                 ✓
               </div>
-              <h3 className="text-2xl font-serif text-gray-900">Richiesta Inviata!</h3>
+              <h3 id={titleId} className="text-2xl font-serif text-gray-900">Richiesta Inviata!</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Grazie per il tuo interesse. Ti risponderemo il prima possibile all'indirizzo email indicato.
               </p>
@@ -153,18 +169,21 @@ export default function ProductModal({ product, onClose }) {
                   ← Torna ai dettagli
                 </button>
 
-                <h3 className="text-2xl font-serif text-gray-900 mb-1">Richiedi {product.name}</h3>
+                <h3 id={titleId} className="text-2xl font-serif text-gray-900 mb-1">Richiedi {product.name}</h3>
                 <p className="text-xs text-gray-500 mb-4">Compila i tuoi dati per inviare l'ordine d'acquisto.</p>
 
                 <form id="order-form" onSubmit={handleSubmit} className="space-y-3">
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider text-gray-600 font-semibold mb-1">
+                    <label htmlFor="order-name" className="block text-[11px] uppercase tracking-wider text-gray-600 font-semibold mb-1">
                       Nome e Cognome *
                     </label>
                     <input
                       type="text"
+                      id="order-name"
                       name="name"
                       required
+                      maxLength={100}
+                      autoComplete="name"
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="es. Maria Rossi"
@@ -173,13 +192,16 @@ export default function ProductModal({ product, onClose }) {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider text-gray-600 font-semibold mb-1">
+                    <label htmlFor="order-email" className="block text-[11px] uppercase tracking-wider text-gray-600 font-semibold mb-1">
                       Email *
                     </label>
                     <input
                       type="email"
+                      id="order-email"
                       name="email"
                       required
+                      maxLength={254}
+                      autoComplete="email"
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="es. maria@example.com"
@@ -188,12 +210,15 @@ export default function ProductModal({ product, onClose }) {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider text-gray-600 font-semibold mb-1">
+                    <label htmlFor="order-phone" className="block text-[11px] uppercase tracking-wider text-gray-600 font-semibold mb-1">
                       Telefono (opzionale)
                     </label>
                     <input
                       type="tel"
+                      id="order-phone"
                       name="phone"
+                      maxLength={25}
+                      autoComplete="tel"
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="es. +39 333 1234567"
@@ -202,23 +227,27 @@ export default function ProductModal({ product, onClose }) {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider text-gray-600 font-semibold mb-1">
+                    <label htmlFor="order-message" className="block text-[11px] uppercase tracking-wider text-gray-600 font-semibold mb-1">
                       Note o Personalizzazioni
                     </label>
                     <textarea
+                      id="order-message"
                       name="message"
                       rows="2"
+                      maxLength={2000}
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Specifiche su colori, catena o tempi..."
                       className="w-full text-sm border border-gray-200 rounded-md p-2.5 focus:outline-none focus:border-gray-900 transition-colors resize-none"
                     ></textarea>
                   </div>
+                  <Honeypot value={formData.website} onChange={handleChange} />
+                  <Turnstile onToken={setTurnstileToken} />
                 </form>
 
                 {status === 'error' && (
-                  <p className="text-xs text-red-500 mt-2 font-medium">
-                    Si è verificato un errore durante l'invio. Riprova più tardi.
+                  <p role="alert" className="text-xs text-red-500 mt-2 font-medium">
+                    {errorMessage}
                   </p>
                 )}
               </div>
@@ -226,16 +255,17 @@ export default function ProductModal({ product, onClose }) {
               <button
                 type="submit"
                 form="order-form"
-                disabled={status === 'submitting'}
+                disabled={status === 'submitting' || (turnstileEnabled && !turnstileToken)}
                 className="w-full mt-4 text-center bg-gray-900 text-white py-3.5 rounded-md font-medium text-base hover:bg-gray-800 transition-colors shadow-md disabled:opacity-50"
               >
                 {status === 'submitting' ? 'Invio in corso...' : 'Invia Ordine'}
               </button>
+              <PrivacyNotice className="mt-3 text-center" />
             </div>
           ) : (
             <div className="flex flex-col h-full justify-between space-y-4">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-serif text-gray-900 mb-1">{product.name}</h2>
+                <h2 id={titleId} className="text-2xl sm:text-3xl font-serif text-gray-900 mb-1">{product.name}</h2>
                 <p className="text-xs text-pink-500 uppercase tracking-widest font-semibold mb-4">
                   Su Ordinazione
                 </p>

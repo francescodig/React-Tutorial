@@ -5,6 +5,8 @@ export default function ProductCard({ product, onClick }) {
         <img 
           src={product.images[0] || product.images} 
           alt={product.name} 
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover" 
         />
       </div>

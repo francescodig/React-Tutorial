@@ -32,7 +32,10 @@ export default function Footer() {
 
         {/* Chiusura e Diritti */}
         <div className="text-[11px] text-tortora tracking-wide">
-          © {new Date().getFullYear()} ACTJTUDE. 
+          © {new Date().getFullYear()} ACTJTUDE.{' '}
+          <Link to="/privacy" className="underline hover:text-carbone transition-colors">
+            Privacy Policy
+          </Link>
         </div>
 
       </div>
