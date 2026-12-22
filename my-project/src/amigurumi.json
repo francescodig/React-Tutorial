@@ -34,7 +34,6 @@
   "info": [
     { "label": "Dimensioni", "value": "[da definire, in cm]" },
     { "label": "Materiali", "value": "[filato e imbottitura]" },
-    { "label": "Tempi", "value": "[giorni lavorativi]" },
-    { "label": "Prezzo", "value": "[a partire da € ...]" }
+    { "label": "Tempi", "value": "[giorni lavorativi]" }
   ]
 }
