@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import YarnIcon from './YarnIcon';
 
 export default function Navbar() {
   return (
@@ -26,9 +27,20 @@ export default function Navbar() {
         </div>
 
         {/*Colonna Destra*/}
-        <div className="flex items-center">
+        <div className="ml-auto flex items-center gap-1 md:gap-5">
+          <Link
+            to="/amigurumi"
+            aria-label="Amigurumi"
+            className="group flex items-center gap-2 text-[#524B44] hover:text-[#181615] transition-colors p-1"
+          >
+            <YarnIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
+            <span className="hidden md:inline-block text-xs uppercase tracking-widest font-medium">
+              Amigurumi
+            </span>
+          </Link>
           <Link 
             to="/catalogo" 
+            aria-label="Collezione"
             className="group flex items-center gap-2 text-[#524B44] hover:text-[#181615] transition-colors p-1"
           >
             <svg 

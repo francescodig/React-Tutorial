@@ -86,6 +86,24 @@ export default function Home() {
         </div>
       </section>
 
+      {/* AMIGURUMI */}
+      <section className="py-20 px-6 border-b border-[#E5DFD5]">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div className="max-w-xl">
+            <h2 className="font-serif text-3xl sm:text-4xl font-normal mb-4">Amigurumi</h2>
+            <p className="text-sm sm:text-base text-[#524B44] leading-relaxed">
+              Piccoli personaggi all'uncinetto, realizzati su richiesta a partire dalla tua idea.
+            </p>
+          </div>
+          <Link
+            to="/amigurumi"
+            className="self-start md:self-auto inline-flex justify-center items-center px-8 py-3.5 rounded-full text-xs uppercase tracking-widest font-medium border border-[#181615] text-[#181615] hover:bg-[#181615] hover:text-[#F9F8F6] transition-colors duration-200"
+          >
+            Scopri come nascono
+          </Link>
+        </div>
+      </section>
+
       {/* 3. GALLERY DINAMICA A SCORRIMENTO AUTOMATICO */}
       <section className="py-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">

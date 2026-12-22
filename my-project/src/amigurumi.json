@@ -1,0 +1,40 @@
+{
+  "hero": { "image": null, "photo": "Un amigurumi finito, in primo piano" },
+  "steps": [
+    {
+      "title": "L'idea",
+      "text": "Si parte da quello che hai in mente: un animale, un personaggio, un ricordo. Bastano poche righe o la descrizione di un'immagine.",
+      "image": null,
+      "photo": "Schizzo o appunti di progetto"
+    },
+    {
+      "title": "Filato e colori",
+      "text": "Si scelgono insieme il filato, i colori e la dimensione, prima di iniziare a lavorare.",
+      "image": null,
+      "photo": "Gomitoli e campioni di colore"
+    },
+    {
+      "title": "La lavorazione",
+      "text": "Ogni parte cresce all'uncinetto in tondo, a maglia bassa e fitta, e viene imbottita poco alla volta per darle forma.",
+      "image": null,
+      "photo": "Mani al lavoro con l'uncinetto"
+    },
+    {
+      "title": "I dettagli",
+      "text": "Le parti vengono cucite a mano. Per ultimi arrivano il viso e i piccoli accessori, che danno carattere al personaggio.",
+      "image": null,
+      "photo": "Cucitura del viso, da vicino"
+    }
+  ],
+  "examples": [
+    { "name": "[Nome creazione 1]", "description": "[Breve descrizione e dimensione]", "image": null },
+    { "name": "[Nome creazione 2]", "description": "[Breve descrizione e dimensione]", "image": null },
+    { "name": "[Nome creazione 3]", "description": "[Breve descrizione e dimensione]", "image": null }
+  ],
+  "info": [
+    { "label": "Dimensioni", "value": "[da definire, in cm]" },
+    { "label": "Materiali", "value": "[filato e imbottitura]" },
+    { "label": "Tempi", "value": "[giorni lavorativi]" },
+    { "label": "Prezzo", "value": "[a partire da € ...]" }
+  ]
+}

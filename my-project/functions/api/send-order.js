@@ -8,6 +8,12 @@ const MAX_BODY_BYTES = 10_000;
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 const PHONE_RE = /^\+?[0-9\s().-]{6,25}$/;
 
+// Titolo del messaggio in base alla sezione del sito da cui arriva la richiesta su misura
+const CUSTOM_TITLES = {
+  default: '💡 <b>NUOVA PROPOSTA PERSONALIZZATA</b>',
+  amigurumi: '🧶 <b>NUOVA RICHIESTA AMIGURUMI</b>',
+};
+
 const GENERIC_ERROR = 'Invio non riuscito. Riprova tra qualche minuto o scrivici a info@actjtude.com.';
 
 function fail(error, status = 400) {
@@ -48,6 +54,8 @@ function validate(body) {
     return { error: 'Descrivi la tua idea in almeno qualche parola.' };
   }
 
+  const topic = body.topic === 'amigurumi' ? 'amigurumi' : 'default';
+
   let product = null;
   if (type === 'order') {
     // Nome e prezzo vengono letti dal catalogo lato server, mai dal browser
@@ -55,7 +63,7 @@ function validate(body) {
     if (!product) return { error: 'Prodotto non trovato.' };
   }
 
-  return { data: { type, name, email, phone, message, product } };
+  return { data: { type, name, email, phone, message, product, topic } };
 }
 
 async function verifyTurnstile(secret, token, ip) {
@@ -73,11 +81,11 @@ async function verifyTurnstile(secret, token, ip) {
   return outcome.success === true;
 }
 
-function buildMessage({ type, name, email, phone, message, product }) {
+function buildMessage({ type, name, email, phone, message, product, topic }) {
   const e = escapeHtml;
   if (type === 'custom') {
     return (
-      `💡 <b>NUOVA PROPOSTA PERSONALIZZATA</b>\n\n` +
+      `${CUSTOM_TITLES[topic]}\n\n` +
       `<b>Cliente:</b> ${e(name)}\n` +
       `<b>Email:</b> ${e(email)}\n` +
       `<b>Telefono:</b> ${e(phone || 'Non indicato')}\n` +
