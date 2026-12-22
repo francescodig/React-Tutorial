@@ -163,6 +163,7 @@ export default function ProductModal({ product, onClose }) {
             <div className="flex flex-col h-full justify-between">
               <div>
                 <button
+                  type="button"
                   onClick={() => setShowForm(false)}
                   className="text-xs uppercase tracking-widest text-gray-400 hover:text-gray-900 mb-4 transition-colors flex items-center gap-1 font-medium"
                 >
@@ -253,6 +254,7 @@ export default function ProductModal({ product, onClose }) {
               </div>
 
               <button
+                key="submit"
                 type="submit"
                 form="order-form"
                 disabled={status === 'submitting' || (turnstileEnabled && !turnstileToken)}
@@ -279,7 +281,12 @@ export default function ProductModal({ product, onClose }) {
                 </div>
               </div>
 
+              {/* key diversa da quella del pulsante di invio: React deve creare un nuovo
+                  elemento invece di riusarlo, altrimenti il bottone diventa type="submit"
+                  durante il clic e il form parte da solo */}
               <button
+                key="open-form"
+                type="button"
                 onClick={() => setShowForm(true)}
                 className="w-full block text-center bg-gray-900 text-white py-3.5 rounded-md font-medium text-base hover:bg-gray-800 transition-colors shadow-md"
               >

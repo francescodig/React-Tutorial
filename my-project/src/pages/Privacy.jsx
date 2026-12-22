@@ -109,7 +109,10 @@ export default function Privacy() {
 
         <Section title="6. Per quanto tempo li conserviamo">
           <ul className="list-disc pl-5 space-y-1">
-            <li>Richieste di informazioni: al massimo 12 mesi dall'ultimo contatto.</li>
+            <li>
+              Richieste di informazioni: per il tempo necessario a rispondere e a gestire la richiesta, dopodiché
+              vengono cancellate.
+            </li>
             <li>Dati tecnici di sicurezza: per il tempo previsto dai fornitori, di norma pochi giorni.</li>
           </ul>
         </Section>
